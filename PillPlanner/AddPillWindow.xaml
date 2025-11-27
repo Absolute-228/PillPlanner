@@ -1,0 +1,60 @@
+﻿<Window x:Class="PillPlanner.AddPillWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить прием" Height="600" Width="494" Background="#2C3E50"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Icon="/medicine-jar-concepts-vector.jpg">
+    <Grid Margin="10,20,10,8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Добавить прием лекарства" FontSize="20" FontWeight="Bold" 
+                   HorizontalAlignment="Center" Margin="0,0,0,20" Foreground="White"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <!-- Название лекарства -->
+            <TextBlock Text="Название лекарства:" Margin="0,0,0,5" Foreground="White"/>
+            <TextBox x:Name="txtPillName" Margin="0,0,0,10" Background="#FFFDF5E6"/>
+
+            <!-- Дозировка -->
+            <TextBlock Text="Дозировка (мг):" Margin="0,0,0,5" Foreground="White"/>
+            <TextBox x:Name="txtDosage" Margin="0,0,0,10" Background="#FFFDF5E6"/>
+
+            <!-- Количество приемов в день -->
+            <TextBlock Text="Количество приемов в день:" Margin="0,0,0,5" Foreground="White"/>
+            <ComboBox x:Name="cmbDosesPerDay" Margin="0,0,0,10" Background="#FFFDF5E6">
+                <ComboBoxItem Content="1"/>
+                <ComboBoxItem Content="2"/>
+                <ComboBoxItem Content="3"/>
+                <ComboBoxItem Content="4"/>
+            </ComboBox>
+
+            <!-- Время первого приема -->
+            <TextBlock Text="Время первого приема (HH:mm):" Margin="0,0,0,5" Foreground="White"/>
+            <TextBox x:Name="txtPillTime" Margin="0,0,0,10" TextChanged="txtPillTime_TextChanged" Background="#FFFDF5E6"/>
+
+            <!-- Дата начала приема -->
+            <TextBlock Text="Дата начала приема:" Margin="0,0,0,5" Foreground="White"/>
+            <DatePicker x:Name="datePickerPill" Margin="0,0,0,10" Background="#FFFDF5E6"/>
+
+            <!-- Количество дней -->
+            <TextBlock Text="Количество дней:" Margin="0,0,0,5" Foreground="White"/>
+            <ComboBox x:Name="cmbDays" Margin="0,0,0,10" Background="#FFFDF5E6">
+                <ComboBoxItem Content="1"/>
+                <ComboBoxItem Content="2"/>
+                <ComboBoxItem Content="3"/>
+                <ComboBoxItem Content="4"/>
+                <ComboBoxItem Content="5"/>
+                <ComboBoxItem Content="6"/>
+                <ComboBoxItem Content="7"/>
+                <ComboBoxItem Content="14"/>
+                <ComboBoxItem Content="30"/>
+            </ComboBox>
+
+            <!-- Кнопка сохранения -->
+            <Button Content="Сохранить" Width="150" Height="40" Background="Green" Foreground="White" 
+                    HorizontalAlignment="Center" Click="BtnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

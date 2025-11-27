@@ -1,0 +1,16 @@
+﻿<Window x:Class="PillPlanner.CalendarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Календарь" Height="400" Width="600" 
+        WindowStartupLocation="CenterOwner" Background="#2C3E50" Icon="/Иконка_календаря_(ei).svg.png">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- Элемент календаря -->
+        <Calendar x:Name="calendarControl" SelectedDatesChanged="CalendarControl_SelectedDatesChanged"/>
+        <!-- Список для отображения приемов на выбранную дату -->
+        <ListBox x:Name="AppointmentsListBox" Grid.Row="1" Margin="0,10,0,0" Background="#FFFDF5E6"/>
+    </Grid>
+</Window>
